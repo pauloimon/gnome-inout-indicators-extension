@@ -2,24 +2,21 @@ import Clutter from 'gi://Clutter'
 import St from 'gi://St'
 
 export default class Indicator {
-  constructor (mixerControl, isInputIndicator) {
+  constructor (mixerControl, isInputIndicator, extensionName, panelIndicator) {
     this._mixerControl = mixerControl
     this._isInputIndicator = isInputIndicator
+    this._panelIndicator = panelIndicator
 
     this._audioStream = null
 
-    this._panelButton = new St.Button({
-      can_focus: false,
-      reactive: false,
-      style_class: 'panel-button'
-    })
-
     this._volumeLabel = new St.Label({
-      text: '0 %',
+      accessible_name: `${extensionName} ${isInputIndicator ? 'input' : 'output'} volume`,
+      text: '0%',
+      y_expand: true,
       y_align: Clutter.ActorAlign.CENTER
     })
 
-    this._panelButton.set_child(this._volumeLabel)
+    this._panelIndicator.add_child(this._volumeLabel)
 
     this._mixerControl.connectObject(
       'state-changed', () => this._watchStream(),
@@ -33,10 +30,6 @@ export default class Indicator {
     )
   }
 
-  get panelButton () {
-    return this._panelButton
-  }
-
   destroy () {
     this._mixerControl.disconnectObject(this)
     this._mixerControl = null
@@ -44,10 +37,10 @@ export default class Indicator {
     this._audioStream?.disconnectObject(this)
     this._audioStream = null
 
-    this._panelButton.destroy()
-    this._panelButton = null
-
+    this._volumeLabel.destroy()
     this._volumeLabel = null
+
+    this._panelIndicator = null
   }
 
   _watchStream () {
@@ -68,13 +61,13 @@ export default class Indicator {
 
   _updateVolumeLabel () {
     if (!this._audioStream || this._audioStream.is_muted) {
-      this._volumeLabel.text = '0 %'
+      this._volumeLabel.text = '0%'
 
       return
     }
 
     const percent = Math.round(this._audioStream.volume / this._mixerControl.get_vol_max_norm() * 100)
 
-    this._volumeLabel.text = `${Math.max(0, Math.min(100, percent))} %`
+    this._volumeLabel.text = `${Math.max(0, Math.min(100, percent))}%`
   }
 }

@@ -11,11 +11,20 @@ export default class extends Extension {
 
   enable () {
     this._mixerControl = new Gvc.MixerControl({ name: this.uuid })
-    this._inputIndicator = new Indicator(this._mixerControl, true)
-    this._outputIndicator = new Indicator(this._mixerControl, false)
 
-    Main.panel.addToStatusArea(`${this.uuid}-input`, this._inputIndicator.panelButton, 1, 'right')
-    Main.panel.addToStatusArea(`${this.uuid}-output`, this._outputIndicator.panelButton, 0, 'right')
+    this._inputIndicator = new Indicator(
+      this._mixerControl,
+      true,
+      this.metadata.name,
+      Main.panel.statusArea.quickSettings._volumeInput
+    )
+
+    this._outputIndicator = new Indicator(
+      this._mixerControl,
+      false,
+      this.metadata.name,
+      Main.panel.statusArea.quickSettings._volumeOutput
+    )
 
     this._mixerControl.open()
   }
