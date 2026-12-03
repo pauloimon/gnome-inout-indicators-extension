@@ -1,6 +1,6 @@
-# gnome-inout-indicator-extension
+# gnome-inout-indicators-extension
 
-Show input and output level indicators on the GNOME panel.
+Show input and output level indicators in the GNOME status area.
 
 ## Packing the extension
 
@@ -11,7 +11,7 @@ gnome-extensions pack --out-dir=./dst --extra-source=indicator.js --force ./src
 ## Install the extension
 
 ```sh
-gnome-extensions install --force ./dst/inout-indicator@pauloimon.shell-extension.zip
+gnome-extensions install --force ./dst/inout-indicators@pauloimon.shell-extension.zip
 ```
 
 ## Testing the extension

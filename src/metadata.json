@@ -1,8 +1,8 @@
 {
-  "name": "Inout-indicator",
-  "description": "Show input and output level indicators on the GNOME panel.",
-  "uuid": "inout-indicator@pauloimon",
-  "url": "https://github.com/pauloimon/gnome-inout-indicator-extension",
+  "name": "Inout-indicators",
+  "description": "Show input and output level indicators in the GNOME status area.",
+  "uuid": "inout-indicators@pauloimon",
+  "url": "https://github.com/pauloimon/gnome-inout-indicators-extension",
   "shell-version": [
     "45",
     "46",
