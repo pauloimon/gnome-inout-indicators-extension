@@ -2,6 +2,8 @@
 
 Show input and output level indicators in the GNOME status area.
 
+![Screenshot](screenshot.jpg)
+
 [![Get it on GNOME Extensions](get-it-on-gnome-extensions.png)](https://extensions.gnome.org/extension/12143/inout-indicators)
 
 ## Packing the extension
